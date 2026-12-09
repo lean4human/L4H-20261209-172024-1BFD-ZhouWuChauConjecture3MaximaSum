@@ -24,6 +24,30 @@
           "value": "该下界若成立，就能确定固定两个端点测量时，两项最坏情形量之和的最小值。把中间测量取为其中一个端点，便分别得到右端取最小值的两项。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included. Choosing the intermediate basis A gives η(A,B), and choosing B gives ε(A,B). The smaller value attains the proposed universal bound once proved.",
+        "correspondence": {
+          "conclusion": "The sum of the relaxed error of A versus A′ and the disturbance of B due to A′ is at least the smaller of the relaxed endpoint error and endpoint disturbance.",
+          "correspondence": "The frozen manuscript and Lean agree on the two measurement orders, both uses of the relaxed error, independent state optimizations, and the inequality direction. Six anchored clauses cover the mathematical obligations.",
+          "definitions": "Equations (5)–(10), (18)–(19) and (50) specify the probability gap, the state maxima and the relaxed error. Lean expresses those formulas using complex overlaps, finite outcome types, and the unit sphere.",
+          "hypotheses": "The dimension is a natural number at least two and A, A′ and B are arbitrary rank-one projective measurements in the same complex Hilbert space. Each is represented by an ordered orthonormal basis.",
+          "reviewer": "site-review-HvkS4B_yePNuDLPlEQLGO9VuKz8u0Pe2-1V9J3_Llmw",
+          "scope": "The target registers Eq. (51) as an open question in the cited source version. Eq. (52) is a distinct common-state proposition, and the source only answers Eq. (51) in the restricted cases of Theorems 1 and 2.",
+          "source_statement": "Section IV of arXiv:1509.03812v1, Conjecture 3, Eq. (51) on p. 6, with f from Eq. (53) on p. 7 and the relabeling from Eq. (50) on p. 6."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines all problem-specific objects locally. The source correspondence uses finite-dimensional orthonormality, Born probabilities and reduction of the density-matrix maximum to pure states.",
+        "domains": "Fin d coordinates model C^d with its usual Hermitian inner product. Fin d labels the outcomes, Equiv.Perm (Fin d) supplies the permutations, and the squared-norm equation defines the pure-state subtype.",
+        "evidence": {
+          "audit_sha256": "3919ffc13b529075de4753f1e2e5c3e3cdd77b248b2167d77770df5399055679",
+          "owner_pull_request": 1,
+          "proposal_sha256": "784bc541a2620841ed8aa42ee7facde185adb44e5974833b0164a181059450e9"
+        },
+        "nonvacuity": "The standard coordinate basis, a coordinate unit state and the identity permutation supply witnesses in every allowed dimension. Finite extrema and the continuous disturbance on the compact sphere are attained.",
+        "preparer": "site-publication-e3817c8ce856f517d5936b7ea1d12cd9b636fe6a",
+        "reviewer": "site-review-HvkS4B_yePNuDLPlEQLGO9VuKz8u0Pe2-1V9J3_Llmw",
+        "source_sha256": "696fd76e6e139298ada7fe5aff0a91c47fcd151551580779c124f1824c154f26",
+        "target_digest": "46e2b58e83ac25e77c88afd98ba6fedf64864d020d88164699da352f65c5c101"
+      },
       "source": {
         "authors": [
           "S. S. Zhou",
@@ -36,7 +60,7 @@
         "revision": "e3817c8ce856f517d5936b7ea1d12cd9b636fe6a",
         "sha256": "696fd76e6e139298ada7fe5aff0a91c47fcd151551580779c124f1824c154f26"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "46e2b58e83ac25e77c88afd98ba6fedf64864d020d88164699da352f65c5c101"
     }
   }

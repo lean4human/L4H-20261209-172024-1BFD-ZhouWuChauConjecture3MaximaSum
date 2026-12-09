@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. Dimension zero and dimension one are excluded by the explicit assumption 2 ≤ d. Equality or repeated choices among the three measurements are permitted.",
+      "clause": "measurement-domain",
+      "conclusion": "The three arguments of the final inequality have the same Fin d outcome and coordinate types. The measurement domain includes all rank-one projective measurements through phase representatives.",
+      "definitions": "The basis structure stores d complex coordinate vectors indexed by outcome. The Gram identity requires unit vectors on the diagonal and zero inner products off the diagonal, so d vectors in dimension d also span.",
+      "dependencies": "The source uses rank-one outcome projectors in Section II at Eqs. (5)–(7). Completeness of the Lean basis follows from the standard finite-dimensional orthonormal basis criterion.",
+      "hypotheses": "The measurements are rank-one projective measurements. The input is exactly a full labeled orthonormal basis for each measurement, with no condition relating the three bases.",
+      "nonvacuity": "For each allowed dimension the standard coordinate vectors have the required Gram matrix and provide an ordered basis, so triples exist and are not restricted to an empty type.",
+      "quantifiers": "Section II and Conjecture 3 range over every natural dimension at least two and three measurements in that same dimension. The final Lean binder quantifies over all three bases after the dimension hypothesis.",
+      "scope_and_credit": "Zhou, Wu and Chau pose the claim for arbitrary such triples. Mutual unbiasedness of the endpoint bases is the extra hypothesis of Theorem 2 alone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit vectors on the same ray have squared overlap one. Orthogonal unit vectors have squared overlap zero. The squared modulus removes any phase choice.",
+      "clause": "overlap-probability",
+      "conclusion": "For unit vectors the overlap is nonnegative and at most one. Conjugate symmetry makes the two bra-ket orders interchangeable after taking squared modulus.",
+      "definitions": "The preceding helper zhouWuChauInner sums the conjugate of the first coordinate times the second. Complex.normSq gives the real squared modulus required by the manuscript.",
+      "dependencies": "The definition depends on Mathlib complex conjugation and Complex.normSq applied to the finite coordinate sum. The Born probabilities and their overlap expressions are used in Eqs. (5), (18) and (19).",
+      "hypotheses": "The comparison uses the paper's complex inner product convention. Unit length follows from the Gram condition or the pure-state subtype where the overlap is used as a probability.",
+      "nonvacuity": "In each allowed dimension the standard basis exhibits both orthogonal vectors and identical vectors, realizing the two extreme probabilities.",
+      "quantifiers": "The overlap is defined for any two complex coordinate vectors of one common dimension. The error and disturbance use it with orthonormal basis vectors or a unit input.",
+      "scope_and_credit": "The manuscript introduces q as shorthand for the transition probability in the cited source equations. This is a notational change across otherwise identical scalar terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity permutation is admissible. For identical projectors up to permutation the minimum is zero. A paired orthogonal outcome contributes one for that fixed permutation.",
+      "clause": "relabeled-error",
+      "conclusion": "The permutation is selected once for the entire worst-case error. The same relaxed error is used for A with A' and for A with B in the conjectured bound.",
+      "definitions": "The inner value is the maximum of sqrt(1 − q) across paired basis vectors as in Eq. (18). The finite outer infimum implements the minimum in Eq. (50).",
+      "dependencies": "Equation (18) has already maximized the labeled error over states. Equation (50) then minimizes across relabelings. The squared-overlap bound makes the square-root input nonnegative.",
+      "hypotheses": "Both measurements supply labeled orthonormal bases of the same allowed dimension. The relabeling changes the indexing of the second basis and preserves its underlying projectors.",
+      "nonvacuity": "Fin d is nonempty when d ≥ 2 and its permutation group contains the identity. Both extrema are over finite nonempty types and are attained.",
+      "quantifiers": "The outer infimum ranges over every permutation of the second measurement's outcomes. For each fixed permutation the inner supremum ranges over every outcome index.",
+      "scope_and_credit": "This is the relaxed error introduced immediately before Conjecture 3 in the 2015 preprint. The ordering of the minimum and maximum preserves the scope of the original relabeling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the two measurements have the same projectors, even with different labels, the nonselective map leaves the Y probabilities unchanged and the disturbance vanishes.",
+      "clause": "nonselective-disturbance",
+      "conclusion": "The absolute difference of the two outcome probabilities gives the infinity-distance disturbance. Equations (10) and (19) justify optimizing it over pure inputs.",
+      "definitions": "For Y alone the probability at outcome i is q(y_i, ψ). Discarding the result of X gives a mixture with weights q(x_j, ψ), and the conditional Y probabilities are q(y_i, x_j).",
+      "dependencies": "Equations (5)–(10) specify the probabilities and distance. The pure-state observation after Eq. (15) and Eq. (19) identify the density-matrix maximum with this formula. A mixed state's values are convex combinations before absolute value.",
+      "hypotheses": "Both bases are orthonormal and the initial vector has squared norm one. The projective measurement of X is nonselective, as stated in the manuscript and defined in Section II.",
+      "nonvacuity": "A coordinate unit vector gives an element of the state subtype in every permitted dimension. Its sphere is compact and the finitely many absolute probability differences are continuous, so the suprema are attained.",
+      "quantifiers": "The outer supremum ranges over every unit vector in C^d. For each input state the inner supremum selects the worst outcome of the second measurement, after summing over all outcomes of the first.",
+      "scope_and_credit": "The disturbance follows the authors' order X first, Y second. It is invariant under relabeling the first measurement because the defining sum includes every first outcome.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With A' = A the sum is η(A,B), and with A' = B it is ε(A,B). The endpoint giving the smaller value attains f, with both attaining it if the endpoint values coincide.",
+      "clause": "dimension-and-endpoint-bound",
+      "conclusion": "Lean places the minimum on the left of ≤, equivalent to the manuscript's sum on the left of ≥. It registers the positive universal conjecture so either a proof or a refutation answers the question.",
+      "definitions": "The right-hand threshold is f(A,B) from Eq. (53), the smaller of the relaxed endpoint error and endpoint disturbance. The left side adds the two quantities from Eq. (51).",
+      "dependencies": "The comparison uses Eq. (50) for the two errors, Eq. (19) for the two disturbances and Eq. (53) for the minimum. Section IV Eqs. (35) and (43) provide only restricted cases of this universal inequality.",
+      "hypotheses": "The rank-one projective measurement hypotheses and lower limit on d are inherited from Section II and Conjecture 3. There is no common-state constraint or mutual-unbiasedness hypothesis in this inequality.",
+      "nonvacuity": "The endpoint choices are valid bases for all input pairs, and all extrema use nonempty bounded sets. Orthogonal and identical projector pairs are allowed under the same definitions.",
+      "quantifiers": "The statement ranges over all d ≥ 2 and all A, A' and B of that dimension. The intermediate A' is universally quantified and each worst-case term optimizes its own state before addition.",
+      "scope_and_credit": "The original conjecture is due to Zhou, Wu and Chau. Equation (52) is the separate common-state bound. The fixed TrureTuring refutation concerns Eq. (52) and supplies no conclusion on Eq. (51).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one contribution vanishes at an endpoint, the remaining term gives that endpoint's value. The target does not require an input state attaining both contributions simultaneously.",
+      "clause": "independent-state-maxima",
+      "conclusion": "The state optimizations occur inside the two definition calls in the final Lean sum. Neither call is within a common optimization over a state variable in the proposition.",
+      "definitions": "Equation (51) adds state-independent quantities defined in Eqs. (9) and (10), with the error relaxed by Eq. (50). The pure-state expression for disturbance is Eq. (19).",
+      "dependencies": "The paper notes pure-state attainment after Eq. (15). The inner error maximum is eliminated using Eq. (18), and the disturbance retains its pure-state maximum using Eq. (19).",
+      "hypotheses": "The nonselective measurement and the infinity distance are shared with Section II, and the same triple enters both contributions while the maximizing states are free to differ.",
+      "nonvacuity": "State vectors of norm one exist in every allowed dimension. Each probability gap is bounded and continuous on that compact sphere, so independently maximizing the two labeled expressions is meaningful.",
+      "quantifiers": "The state maximum used in Eq. (18) has been taken before the error is formed. The disturbance independently ranges over unit input vectors in its own definition.",
+      "scope_and_credit": "The manuscript reproduces the authors' separately maximized version. The TrureTuring declaration studies Eq. (52), where Eq. (11) couples the two state-dependent terms under one maximum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "784bc541a2620841ed8aa42ee7facde185adb44e5974833b0164a181059450e9",
+  "repository": "lean4human/L4H-20261209-172024-1BFD-ZhouWuChauConjecture3MaximaSum",
+  "reviewer_operation": "site-review-HvkS4B_yePNuDLPlEQLGO9VuKz8u0Pe2-1V9J3_Llmw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses account for every input and quantifier in the frozen statement, the complex overlap, the relaxed error from Eqs. (18) and (50), and the disturbance from Eqs. (10) and (19). Equation (18) already evaluates the labeled error maximum over states and the disturbance retains its separate pure-state optimization. The universally quantified comparison has the Eq. (51) direction and the Eq. (53) threshold. The endpoint identities follow from the definitions and give attainment of the proposed bound when the smaller endpoint is chosen. Theorems 1 and 2 give restricted cases, and the common-state inequality in Eq. (52) has its own target.",
+  "source_digest": "696fd76e6e139298ada7fe5aff0a91c47fcd151551580779c124f1824c154f26",
+  "target_id": "proposition"
+}

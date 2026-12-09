@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172024-1BFD-ZhouWuChauConjecture3MaximaSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$, $A'$ and $B$ be three rank-one projective measurements on $\\mathbb{C}^d$ with $d\\ge 2$.\n\nFor two measurements $X,Y$ with basis vectors $x_i,y_i$, put $q(u,v)=\\lvert\\langle u,v\\rangle\\rvert^2$. Let $S_d$ be the group of permutations of the outcome labels. The error with outcome relabeling is\n\n$$\n\\varepsilon(X,Y)=\\min_{\\sigma\\in S_d}\\max_{1\\le i\\le d}\n\\sqrt{1-q(x_i,y_{\\sigma(i)})}.\n$$\n\nThe disturbance of $Y$ due to a preceding measurement $X$ with its outcome discarded is\n\n$$\n\\eta(X,Y)=\\max_{\\lVert\\psi\\rVert=1}\\max_{1\\le i\\le d}\n\\left|q(y_i,\\psi)-\\sum_{j=1}^d q(x_j,\\psi)\\,q(y_i,x_j)\\right|.\n$$\n\nDoes the following inequality hold for every such dimension and triple?\n\n$$\n\\varepsilon(A,A')+\\eta(A',B)\\ge f(A,B),\n\\qquad f(A,B)=\\min\\{\\varepsilon(A,B),\\eta(A,B)\\}.\n$$",
+          "title": "Zhou–Wu–Chau Conjecture 3, Eq. (51), on the sum of worst-case error and disturbance",
+          "value": "The bound would identify the smallest possible sum of the two worst-case quantities for fixed endpoint measurements. Taking the intermediate measurement to be one of the endpoints gives the two candidate values in the minimum."
+        },
+        "zh": {
+          "statement": "设 $A$、$A'$、$B$ 是 $\\mathbb{C}^d$ 上的三个秩一投影测量，其中 $d\\ge 2$。\n\n对基向量分别为 $x_i$ 和 $y_i$ 的两个测量 $X,Y$，记 $q(u,v)=\\lvert\\langle u,v\\rangle\\rvert^2$。设 $S_d$ 为结果标签的置换群。允许重排结果标签的误差为\n\n$$\n\\varepsilon(X,Y)=\\min_{\\sigma\\in S_d}\\max_{1\\le i\\le d}\n\\sqrt{1-q(x_i,y_{\\sigma(i)})}.\n$$\n\n先做测量 $X$ 并舍弃其结果，再做测量 $Y$。$X$ 对 $Y$ 造成的扰动为\n\n$$\n\\eta(X,Y)=\\max_{\\lVert\\psi\\rVert=1}\\max_{1\\le i\\le d}\n\\left|q(y_i,\\psi)-\\sum_{j=1}^d q(x_j,\\psi)\\,q(y_i,x_j)\\right|.\n$$\n\n是否对每个这样的维数和测量三元组都有\n\n$$\n\\varepsilon(A,A')+\\eta(A',B)\\ge f(A,B),\n\\qquad f(A,B)=\\min\\{\\varepsilon(A,B),\\eta(A,B)\\}.\n$$",
+          "title": "Zhou–Wu–Chau 猜想 3 式 (51) 的最坏情形误差与扰动之和下界",
+          "value": "该下界若成立，就能确定固定两个端点测量时，两项最坏情形量之和的最小值。把中间测量取为其中一个端点，便分别得到右端取最小值的两项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. S. Zhou",
+          "Shengjun Wu",
+          "H. F. Chau"
+        ],
+        "locator": "§IV, Conjecture 3, Eq. (51) on printed/PDF p. 6. Relabeling is defined in Eq. (50), p. 6, and the bound is defined in Eq. (53), p. 7.",
+        "path": "README.md",
+        "prior_credit": "Zhou, Wu and Chau pose Eq. (51) in Conjecture 3. Their Theorem 1, Eq. (35), proves the bound with right-hand side $\\eta(A,B)$ in dimension two. Their Theorem 2, Eq. (43), proves the bound with the same right-hand side when $A$ and $B$ are mutually unbiased. The disturbance is invariant under relabeling $A'$, so both bounds hold after taking the minimum over its label permutations. This gives Eq. (51) in both cases. Section V reports numerical support. The paper leaves the general inequality open.",
+        "revision": "e3817c8ce856f517d5936b7ea1d12cd9b636fe6a",
+        "sha256": "696fd76e6e139298ada7fe5aff0a91c47fcd151551580779c124f1824c154f26"
+      },
+      "state": "preparing",
+      "target_digest": "46e2b58e83ac25e77c88afd98ba6fedf64864d020d88164699da352f65c5c101"
+    }
+  }
 }
